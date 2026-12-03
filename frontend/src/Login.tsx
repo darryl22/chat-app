@@ -2,14 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import "./assets/css/auth.css"
+import { getMainContext } from './context/MainContext'
 
-interface loggedInUser {
-    setLoginState: (val: boolean)=> void,
-    setCurrentUser: (val: string) => void
-}
-
-function Login({setLoginState, setCurrentUser}: loggedInUser) {
+function Login() {
     const navigate = useNavigate()
+    const {setCurrentUser, setLoggedInState} = getMainContext()
     const [loginInfo, setLoginInfo] = useState({
         username: "",
         password: ""
@@ -67,8 +64,12 @@ function Login({setLoginState, setCurrentUser}: loggedInUser) {
                         show: false,
                         message: ""
                     })
-                    setLoginState(true)
-                    setCurrentUser(loginInfo.username)
+                    setLoggedInState(true)
+                    setCurrentUser({
+                        username: data.user.user,
+                        userId: data.user._id,
+                        theme: ""
+                    })
                     navigate("/messages", {replace: true})
                 }, 2000)
             }

@@ -9,6 +9,11 @@
     display: flex;
 }
 
+.message-option-img{
+    height: 1em;
+    display: none;
+}
+
 .message-item:hover .message-option-img{
     display: block;
 }
@@ -30,11 +35,6 @@
     /* z-index: 1; */
     top: 0px;
     cursor: pointer;
-}
-
-.message-option-img{
-    height: 1em;
-    display: none;
 }
 
 .persist-show{
@@ -118,6 +118,10 @@
     margin-bottom: 5px;
 }
 
+.svg-loader{
+    cursor: pointer;
+}
+
 .modal-outer{
     display: flex;
     align-items: center;
@@ -127,6 +131,7 @@
     transition: 200ms;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     position: absolute;
     top: 0;
     left: 0;
@@ -157,6 +162,7 @@
     width: 100%;
     display: flex;
     height: calc(100vh - 51px);
+    height: calc(100dvh - 51px);
 }
 
 .chat-div{
@@ -167,6 +173,7 @@
     border-left: 1px solid gray;
     height: 100%;
     background-color: rgb(201, 201, 201);
+    overflow-x: hidden;
 }
 
 .chat-header{
@@ -255,6 +262,7 @@
     margin: 0.5em;
     /* padding-top: 0.5em; */
     flex: 1;
+    min-width: 250px;
     overflow-y: auto;
 }
 
@@ -290,7 +298,46 @@
     flex-direction: column;
     font-size: 0.8em;
     overflow-x: hidden;
-    max-width: 100px;
+    /* max-width: 100px; */
+}
+
+.recentchats-item-details-message{
+    margin: 0px;
+    color: gray;
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.messages-filter-div{
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    justify-content: start;
+}
+
+.messages-filter-tab{
+    border: 1px solid purple;
+    border-radius: 5px;
+    padding: 2px 5px;
+    font-size: 0.8em;
+    transition: 200ms;
+    cursor: pointer;
+}
+
+.messages-filter-tab:hover{
+    background-color: purple;
+    color: white;
+}
+
+.messages-filter-tab-selected {
+    background-color: purple;
+    color: white;
+}
+
+.messages-filter-tab p{
+    margin: 0;
 }
 
 .search-results-outer{
@@ -346,4 +393,126 @@
     border-radius: 5px;
     border: 1px solid gray;
     flex: 1;
+}
+
+.call-outer-div{
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    width: 60vw;
+    min-height: 50dvh;
+    /* height: 50vh; */
+    z-index: 3;
+    background-color: rgb(71, 71, 71);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+    padding: 1em;
+    transition: 300ms;
+    overflow: hidden;
+}
+
+/* .call-outer-div-wide{
+    left: 25px;
+    width: auto;
+} */
+
+.call-fullscreen{
+    width: auto;
+    top: 25px;
+    left: 25px;
+}
+
+.call-buttons-div{
+    display: grid;
+    /* align-items: center; */
+    /* justify-content: space-between; */
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1em;
+    z-index: 2;
+    position: relative;
+}
+
+.call-user-div{
+    width: 40%;
+    max-width: 200px;
+    aspect-ratio: 1 / 1;
+    background-color: gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.call-button{
+    background-color: white;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.call-fullscreen-icon{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    height: 1.5em;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.call-video{
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    position: absolute;
+}
+
+.call-video-local{
+    position: absolute;
+    right: 10px;
+    width: 40%;
+    height: 60%;
+    border: 1px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+    top: 10px;
+    /* height: 40%; */
+    object-fit: contain;
+    object-position: top;
+    /* aspect-ratio: 2 / 3; */
+    margin-left: auto;
+    z-index: 2;
+}
+
+.call-audio{
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .message-body{
+        max-width: 70%;
+    }
+
+    .message-option-img{
+        display: block;
+    }
+
+    .call-outer-div{
+        width: auto;
+        /* top: 25px; */
+        left: 25px;
+    }
+
+    /* .call-video-local{
+        width: 50%;
+    } */
 }

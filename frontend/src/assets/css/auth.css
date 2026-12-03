@@ -12,7 +12,7 @@
     /* border-top: 2px solid purple; */
     padding: 2em;
     /* box-shadow: 0px 10px 15px rgb(201, 198, 198); */
-    box-shadow: 5px 5px 3px rgb(226, 62, 235);
+    box-shadow: 8px 8px 0px rgb(226, 62, 235);
     /* border-bottom-left-radius: 10px; */
     /* border-bottom-right-radius: 10px; */
     border-radius: 10px;
@@ -56,4 +56,19 @@
     border-radius: 5px;
     width: 100%;
     margin-top: 1em;
+}
+
+/* @media screen and (max-width: 500px) {
+    .auth-form{
+        width: 80%;
+        min-width: 200px;
+    }
+} */
+
+@media screen and (max-width: 450px) {
+    .auth-form{
+        width: 70%;
+        min-width: 200px;
+        padding: 15px;
+    }
 }

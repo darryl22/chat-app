@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { getMainContext } from './context/MainContext'
 
-interface loggedInUser {
-    setLoginState: (val: boolean)=> void,
-    setCurrentUser: (val: string) => void
-}
-function Signup({setLoginState, setCurrentUser}: loggedInUser) {
+function Signup() {
     console.log("region", Intl.DateTimeFormat().resolvedOptions().timeZone)
+    const {setCurrentUser, setLoggedInState} = getMainContext()
     const navigate = useNavigate()
     const [signupInfo, setSignupInfo] = useState({
         username: "",
@@ -68,8 +66,12 @@ function Signup({setLoginState, setCurrentUser}: loggedInUser) {
                         show: false,
                         message: ""
                     })
-                    setLoginState(true)
-                    setCurrentUser(signupInfo.username)
+                    setLoggedInState(true)
+                    setCurrentUser({
+                        username: data.user,
+                        userId: data.userId,
+                        theme: ""
+                    })
                     navigate("/messages", {replace: true})
                 }, 2000)
             }

@@ -4,12 +4,16 @@ import type { MessageItem } from "../TsAssets";
 // import optionLight from "../assets/logos/optionsLight.svg"
 import option from "../assets/logos/options.svg"
 import filePdf from "../assets/logos/filePdf.svg"
+import download from "../assets/logos/download.svg"
 
 
 function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showReply, messageType, replyId, replyMessage, messagesRef, jumpToReply, replyMessageMs, fileName, fileId, fileSize}: MessageItem) {
 
   const [showOptions, setShowOptions] = useState(false)
   const optionRef = useRef<HTMLImageElement | null>(null)
+  const loaderRef = useRef<SVGSVGElement | null>(null)
+  const [downloading, setDownloading] = useState(false)
+  const [downloadProgress, setDownloadProgress] = useState(0)
   const toggleOptionClickController = useRef<AbortController | undefined>(undefined)
   const toggleOptionClickSignal = useRef<AbortSignal | undefined>(undefined)
   const mainContext = useContext(MainContext)
@@ -72,6 +76,7 @@ function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showRep
   async function getFileById(id: string | undefined) {
     try {
       if (id) {
+        setDownloading(true)
         let fileRes = await fetch("/api/getAttachment", {
           method: "post",
           headers: { "Content-Type": "application/json" },
@@ -91,6 +96,7 @@ function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showRep
         let chunks = []
         let chunkSize = 0
         let contentType = fileRes.headers.get("Content-Type")
+        
 
         let fileStream = fileRes.body.getReader()
         while (true) {
@@ -100,15 +106,17 @@ function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showRep
           }
           chunks.push(value)
           chunkSize = chunkSize + value.byteLength
-          console.log("chunkSize", chunkSize)
+          console.log("chunkSize", downloadProgress)
           if (fileSize) {
-            console.log((chunkSize / fileSize) * 100)
+            setDownloadProgress((chunkSize / fileSize) * 100)
           }
         }
-        const fileBlob = new Blob(chunks, {type: contentType ? contentType : ""})
+        const fileBlob = new Blob(chunks, {type: contentType ? contentType : "application/octet-stream"})
         console.log("to blob", fileBlob)
         const download = URL.createObjectURL(fileBlob)
         window.open(download, "_blank")
+        setDownloading(false)
+        setDownloadProgress(0)
         // const link = document.createElement('a');
         // link.href = download;
         // document.body.appendChild(link);
@@ -116,11 +124,30 @@ function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showRep
         // console.log(download)
       } else {
         console.log("id missing")
+        setDownloading(false)
+        setDownloadProgress(0)
       }
     } catch(error) {
       console.log(error)
+      setDownloading(false)
+      setDownloadProgress(0)
     }
   }
+
+  let svg = <svg ref={loaderRef} xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" className="svg-loader" width="32" height="32" style={{display: downloading ? "inline" : "none"}}>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" style={{display: downloadProgress > 0 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(36, 0, 0)" style={{display: downloadProgress > 10 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(72, 0, 0)" style={{display: downloadProgress > 20 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(108, 0, 0)" style={{display: downloadProgress > 30 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(144, 0, 0)" style={{display: downloadProgress > 40 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(180, 0, 0)" style={{display: downloadProgress > 50 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(216, 0, 0)" style={{display: downloadProgress > 60 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(252, 0, 0)" style={{display: downloadProgress > 70 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(288, 0, 0)" style={{display: downloadProgress > 80 ? "inline" : "none"}}></path>
+      <path d="M 80 0 A 80 80 36 0 1 64.72 47.02" stroke="blue" strokeWidth="8" transform="rotate(324, 0, 0)" style={{display: downloadProgress > 90 ? "inline" : "none"}}></path>
+      <path d="M 0 40 L 0 -40" stroke="blue" strokeWidth="8" strokeLinecap="round" transform="rotate(45, 0, 0)"></path>
+      <path d="M 0 40 L 0 -40" stroke="blue" strokeWidth="8" strokeLinecap="round" transform="rotate(-45, 0, 0)"></path>
+  </svg>
 
   return(
       <div className="message-item" ref={(node) => {
@@ -143,7 +170,8 @@ function Message({_id, chatId, message, sender, dateAddedInMs, myUserId, showRep
           <div className="message-file-div" style={{display: messageType === "file" ? "flex" : "none"}}>
             <img src={filePdf} alt="filePdf" style={{height: "2.5em"}}/>
             <p style={{padding: "0em", fontSize: "0.8em"}}>{fileName}</p>
-            <button onClick={() => getFileById(fileId)}>download</button>
+            {svg}
+            <img src={download} alt="" style={{height: "1em", cursor: "pointer", display: downloading ? "none" : "inline"}} onClick={() => getFileById(fileId)}/>
           </div>
           <p style={{fontSize: "0.8em"}}>{message}</p>
           <p style={{fontSize: "0.6em", color: "gray", fontStyle: "italic"}}>{new Date(dateAddedInMs).toLocaleTimeString()}</p>

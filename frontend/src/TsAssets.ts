@@ -1,3 +1,16 @@
+export interface CurrentUser {
+  username: string,
+  userId: string,
+  theme: string
+}
+
+export interface User {
+  user: string,
+  _id: string,
+  dateJoined: string
+}
+
+export type chatType = "duo" | "group"
 
 export interface Chat {
   chatName: string,
@@ -6,7 +19,7 @@ export interface Chat {
   dateCreatedInMs: number,
   latestMessage: string,
   latestMessageMs: number,
-  type: string,
+  type: chatType
   members: string[]
 }
 
@@ -18,6 +31,7 @@ export interface Member {
   chatTitle: string,
   latestMessage: string,
   latestMessageMs: number,
+  type: chatType
 }
 
 export interface MessageItem {
@@ -45,7 +59,7 @@ export interface MessageItem {
 
 export interface loggedInUser {
   setLoginState: (val: boolean) => void,
-  setCurrentUser: (val: string) => void
+  setCurrentUser: (val: CurrentUser) => void
 }
 
  export interface Friend {
@@ -58,13 +72,66 @@ export interface loggedInUser {
   chatId: string
 }
 
+export interface FriendRequest {
+  _id: string,
+  type: "friendRequest"
+  senderId: string,
+  senderName: string,
+  receiverId: string,
+  receiverName: string,
+  sendDate: string,
+  sendDateMs: string
+}
+
+export interface AcceptRequest {
+  _id: string,
+  requestId: string,
+  type: "acceptRequest",
+  senderId: string,
+  senderName: string,
+  receiverId: string,
+  receiverName: string,
+  acceptDate: string,
+  acceptDateMs: string
+}
+
+export interface GameInvite {
+  _id: string,
+  type: "gameInvite",
+  sender: string,
+  senderId: string,
+  gameName: string,
+  gameId: string,
+  sendDate: string,
+  sendDateMs: string
+}
+
+export interface GroupInvite {
+  _id: string,
+  type: "groupInvite",
+  sender: string,
+  senderId: string,
+  groupName: string,
+  groupId: string,
+  sendDate: string,
+  sendDateMs: string
+}
+
+export interface Notification {
+  _id: string,
+  type: string,
+  seen: boolean
+  dateCreatedInMs: number
+  data: FriendRequest | GameInvite | GroupInvite | AcceptRequest
+}
+
 // interface FriendObject {
 //   [key: `friend-${string}`]: Friend
 // }
 
-export interface User {
-  user: string,
-  _id: string
-}
 
 export type alertType = "ERROR" | "SUCCESS"
+
+export type rtcConnectionStatus = "new" | "connecting" | "connected" | "disconnected" | "failed" | "closed"
+
+export type userRelationship = "friends" | "requestSent" | "requestReceived" | "none" | "self"
